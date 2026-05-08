@@ -1,0 +1,131 @@
+:root {
+  --bg: #f6f8f3;
+  --card: #ffffff;
+  --text: #1b2a1b;
+  --accent: #256d4a;
+  --line: #d8e0d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 360px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.wrap {
+  padding: 14px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+h2 {
+  margin: 10px 0 6px;
+  font-size: 13px;
+}
+
+.hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #4a5d4a;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+input,
+select {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  height: 36px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #3b7e5d;
+}
+
+button.warning {
+  background: #9d6a1a;
+}
+
+button.danger {
+  background: #9e3b3b;
+}
+
+pre {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 56px;
+  max-height: 180px;
+  overflow: auto;
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+
+#runHistory {
+  min-height: 80px;
+}
+
+.gmaps-options {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 12px 0;
+  background: #eef5ec;
+}
+
+.gmaps-options legend {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--accent);
+  padding: 0 6px;
+}
+
+.gmaps-options label {
+  margin-bottom: 8px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}

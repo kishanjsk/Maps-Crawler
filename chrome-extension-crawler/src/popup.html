@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Venue Crawler</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Venue Crawler</h1>
+      <p class="hint">Run on listing/search pages and export CSV.</p>
+
+      <label>
+        Preset Profile
+        <select id="presetSelect">
+          <option value="">-- Manual --</option>
+          <option value="google-maps">Google Maps</option>
+          <option value="justdial">Justdial</option>
+          <option value="playo">Playo</option>
+          <option value="generic-card">Generic Card</option>
+        </select>
+      </label>
+
+      <label>
+        Item container selector
+        <input id="itemSelector" value=".Nv2PK" />
+      </label>
+
+      <label>
+        Name selector (inside item)
+        <input id="nameSelector" value=".qBF1Pd" />
+      </label>
+
+      <label>
+        Location selector (inside item)
+        <input id="locationSelector" value=".W4Efsd:last-child" />
+      </label>
+
+      <label>
+        Slot timings selector (optional)
+        <input id="timingSelector" value="" placeholder="e.g. .hours, .timing" />
+      </label>
+
+      <label>
+        Price selector (optional)
+        <input id="priceSelector" value="" placeholder="e.g. .price, .rate" />
+      </label>
+
+      <label>
+        Contact selector (optional)
+        <input id="contactSelector" value="" placeholder="e.g. a[href^='tel:'], .phone" />
+      </label>
+
+      <label>
+        Status selector (optional)
+        <input id="statusSelector" value="" placeholder="e.g. .status, .availability" />
+      </label>
+
+      <label>
+        Notes selector (optional)
+        <input id="notesSelector" value="" placeholder="e.g. .description, .meta" />
+      </label>
+
+      <label>
+        Auto scroll rounds
+        <input id="scrollRounds" type="number" min="1" max="50" value="8" />
+      </label>
+
+      <label>
+        Scroll delay (ms)
+        <input id="scrollDelayMs" type="number" min="200" max="5000" value="900" />
+      </label>
+
+      <label>
+        Next page button selector (optional)
+        <input id="nextSelector" value="" placeholder="e.g. a[aria-label=' Next page ']" />
+      </label>
+
+      <label>
+        Max next pages
+        <input id="maxPages" type="number" min="1" max="30" value="1" />
+      </label>
+
+      <fieldset class="gmaps-options">
+        <legend>Google Maps Multi-Area</legend>
+        <label class="checkbox-label">
+          <input type="checkbox" id="enableMultiArea" /> Enable multi-area crawl
+        </label>
+        <label>
+          Areas to explore
+          <input id="coverAreas" type="number" min="1" max="20" value="5" />
+        </label>
+        <label>
+          Zoom out levels
+          <input id="zoomLevels" type="number" min="0" max="5" value="2" />
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="crawlBtn">Start Crawl</button>
+        <button id="stopBtn" class="warning">Stop Crawl</button>
+        <button id="exportBtn" class="secondary">Export CSV</button>
+        <button id="exportRunsBtn" class="secondary">Export Run History</button>
+        <button id="clearBtn" class="danger">Clear Data</button>
+      </div>
+
+      <pre id="status">Ready</pre>
+
+      <h2>Recent Runs</h2>
+      <pre id="runHistory">No runs yet</pre>
+    </main>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
